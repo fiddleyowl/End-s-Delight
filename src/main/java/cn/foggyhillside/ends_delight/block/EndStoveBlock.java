@@ -2,7 +2,6 @@ package cn.foggyhillside.ends_delight.block;
 
 import cn.foggyhillside.ends_delight.block.entity.EndStoveBlockEntity;
 import cn.foggyhillside.ends_delight.registry.ModBlockEntityTypes;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,13 +22,6 @@ import javax.annotation.Nullable;
 @SuppressWarnings("deprecation")
 public class EndStoveBlock extends AbstractStoveBlock
 {
-    public static final MapCodec<EndStoveBlock> CODEC = simpleCodec(EndStoveBlock::new);
-
-    @Override
-    public MapCodec<EndStoveBlock> codec() {
-        return CODEC;
-    }
-
     public EndStoveBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }

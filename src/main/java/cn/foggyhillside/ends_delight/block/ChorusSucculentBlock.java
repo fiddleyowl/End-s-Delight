@@ -1,7 +1,6 @@
 package cn.foggyhillside.ends_delight.block;
 
 import cn.foggyhillside.ends_delight.registry.ModBlockStateProperties;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -14,6 +13,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -26,8 +26,6 @@ import org.jetbrains.annotations.Nullable;
 
 public class ChorusSucculentBlock extends VegetationBlock implements BonemealableBlock {
 
-    public static final MapCodec<ChorusSucculentBlock> CODEC = simpleCodec(ChorusSucculentBlock::new);
-
     public static final IntegerProperty SUCCULENT = ModBlockStateProperties.SUCCULENT_1_3;
     protected static final VoxelShape ONE_SHAPE = Block.box(6.0D, 0.0D, 6.0D, 10.0D, 6.0D, 10.0D);
     protected static final VoxelShape TWO_SHAPE = Block.box(3.0D, 0.0D, 3.0D, 13.0D, 6.0D, 13.0D);
@@ -36,11 +34,6 @@ public class ChorusSucculentBlock extends VegetationBlock implements Bonemealabl
     public ChorusSucculentBlock(Properties pProperties) {
         super(pProperties);
         this.registerDefaultState(this.stateDefinition.any().setValue(SUCCULENT, Integer.valueOf(1)));
-    }
-
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
     }
 
     @Nullable
@@ -91,18 +84,18 @@ public class ChorusSucculentBlock extends VegetationBlock implements Bonemealabl
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader pLevel, BlockPos pPos, BlockState pState) {
+    public boolean isValidBonemealTarget(LevelReader pLevel, BlockPos pPos, BlockState pState, BonemealSource source) {
         return true;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level pLevel, RandomSource pRandom, BlockPos pPos, BlockState pState) {
+    public boolean isBonemealSuccess(Level pLevel, RandomSource pRandom, BlockPos pPos, BlockState pState, BonemealSource source) {
         return true;
     }
 
     @Override
-    public void performBonemeal(ServerLevel pLevel, RandomSource pRandom, BlockPos pPos, BlockState pState) {
-        if (pLevel.getBlockState(pPos.below()).is(Tags.Blocks.END_STONES)) {
+    public void performBonemeal(ServerLevel pLevel, RandomSource pRandom, BlockPos pPos, BlockState pState, BonemealSource source) {
+        if (pLevel.getBlockState(pPos.below()).is(Tags.BlockItems.END_STONES.block())) {
             pLevel.setBlock(pPos, pState.setValue(SUCCULENT, 3), 3);
         }
     }

@@ -6,7 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -25,7 +25,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> CHORUS_SUCCULENT = BLOCKS.register("chorus_succulent",
             id -> new ChorusSucculentBlock(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id)).strength(0.0F, 0.0F).mapColor(MapColor.COLOR_PURPLE).lightLevel((state) -> {
                 return 1 + 2 * state.getValue(ChorusSucculentBlock.SUCCULENT);
-            }).sound(SoundType.FUNGUS).noOcclusion().pushReaction(PushReaction.POPPED)));
+            }).sound(BlockSoundSets.FUNGUS).noOcclusion().pushReaction(PushReaction.POPPED)));
     public static final DeferredBlock<Block> STEAMED_DRAGON_EGG_BLOCK = BLOCKS.register("steamed_dragon_egg_block",
             id -> new DragonEggFeastBlock(Block.Properties.ofFullCopy(Blocks.DRAGON_EGG).setId(ResourceKey.create(Registries.BLOCK, id)),ModItems.STEAMED_DRAGON_EGG,true));
     public static final DeferredBlock<Block> DRAGON_MEAT_STEW_BLOCK = BLOCKS.register("dragon_meat_stew_block",
@@ -37,7 +37,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> DRAGON_LEG_BLOCK = BLOCKS.register("dragon_leg_with_sauce_block",
             id -> new DragonLegBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE).setId(ResourceKey.create(Registries.BLOCK, id))));
     public static final DeferredBlock<Block> CHORUS_FRUIT_CRATE = BLOCKS.register("chorus_fruit_crate",
-            id -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(ResourceKey.create(Registries.BLOCK, id)).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+            id -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(ResourceKey.create(Registries.BLOCK, id)).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD)));
 
     private static ToIntFunction<BlockState> litBlockEmission(int lightValue) {
         return (state) -> state.getValue(BlockStateProperties.LIT) ? lightValue : 0;

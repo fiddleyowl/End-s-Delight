@@ -1,9 +1,9 @@
 package cn.foggyhillside.ends_delight.block;
 
 import cn.foggyhillside.ends_delight.registry.ModItems;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -38,7 +38,6 @@ import vectorwing.farmersdelight.common.utility.TextUtils;
 @SuppressWarnings("deprecation")
 public class DragonLegBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<DragonLegBlock> CODEC = simpleCodec(DragonLegBlock::new);
     public static final EnumProperty<BedPart> PART = BlockStateProperties.BED_PART;
     public static final IntegerProperty SERVINGS = IntegerProperty.create("servings", 0, 6);
 
@@ -126,11 +125,6 @@ public class DragonLegBlock extends HorizontalDirectionalBlock {
     public DragonLegBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(SERVINGS, 6).setValue(PART, BedPart.HEAD));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -242,7 +236,7 @@ public class DragonLegBlock extends HorizontalDirectionalBlock {
             }
         }
         if (servings == 0) {
-            pLevel.playSound(null, pPos, SoundEvents.WOOD_BREAK, SoundSource.PLAYERS, 1.0F, 1.0F);
+            SoundEvents.WOOD.breakSound().ifPresent(sound -> pLevel.playSound(null, pPos, sound.value(), SoundSource.PLAYERS, 1.0F, 1.0F));
             pLevel.destroyBlock(pPos, true);
         }
         else {
@@ -265,7 +259,7 @@ public class DragonLegBlock extends HorizontalDirectionalBlock {
             heldItem.shrink(1);
         }
         if (!pPlayer.getInventory().add(new ItemStack(serving))) {
-            pPlayer.drop(new ItemStack(serving), false);
+            pPlayer.drop(new ItemStack(serving), false, Prediction.PREDICTED);
         }
         pLevel.playSound(null, pPos, SoundEvents.ARMOR_EQUIP_GENERIC.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
         return InteractionResult.SUCCESS;
