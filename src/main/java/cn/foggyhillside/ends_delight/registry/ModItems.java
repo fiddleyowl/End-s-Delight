@@ -5,19 +5,16 @@ import cn.foggyhillside.ends_delight.FoodList;
 import cn.foggyhillside.ends_delight.item.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.component.Weapon;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import vectorwing.farmersdelight.common.FoodValues;
 import vectorwing.farmersdelight.common.item.ConsumableItem;
 import vectorwing.farmersdelight.common.item.DrinkableItem;
 import vectorwing.farmersdelight.common.item.KnifeItem;
-import vectorwing.farmersdelight.common.tag.ModTags;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(EndsDelight.MODID);
@@ -27,15 +24,15 @@ public class ModItems {
             id -> new BlockItem(ModBlocks.CHORUS_FRUIT_CRATE.get(), new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id))));
     public static final DeferredItem<BlockItem> END_STOVE = ITEMS.register("end_stove",
             id -> new BlockItem(ModBlocks.END_STOVE.get(), new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id))));
-    // KnifeItem already charges one durability in postHurtEnemy; disable the extra component charge.
+    // KnifeItem sets the material attributes and charges one durability per attack.
     public static final DeferredItem<Item> DRAGON_EGG_SHELL_KNIFE = ITEMS.register("dragon_egg_shell_knife",
-            id -> new KnifeItem(ModMaterials.DRAGON_EGG_SHELL, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).tool(ModMaterials.DRAGON_EGG_SHELL, ModTags.Blocks.MINEABLE_WITH_KNIFE, 0.5F, -2.0F, 0.0F).component(DataComponents.WEAPON, new Weapon(0))));
+            id -> new KnifeItem(ModMaterials.DRAGON_EGG_SHELL, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
     public static final DeferredItem<Item> PURPUR_KNIFE = ITEMS.register("purpur_knife",
-            id -> new KnifeItem(ModMaterials.PURPUR, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).tool(ModMaterials.PURPUR, ModTags.Blocks.MINEABLE_WITH_KNIFE, 0.5F, -2.0F, 0.0F).component(DataComponents.WEAPON, new Weapon(0))));
+            id -> new KnifeItem(ModMaterials.PURPUR, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
     public static final DeferredItem<Item> END_STONE_KNIFE = ITEMS.register("end_stone_knife",
-            id -> new KnifeItem(ModMaterials.END_STONE, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).tool(ModMaterials.END_STONE, ModTags.Blocks.MINEABLE_WITH_KNIFE, 0.5F, -2.0F, 0.0F).component(DataComponents.WEAPON, new Weapon(0))));
+            id -> new KnifeItem(ModMaterials.END_STONE, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
     public static final DeferredItem<Item> DRAGON_TOOTH_KNIFE = ITEMS.register("dragon_tooth_knife",
-            id -> new KnifeItem(ModMaterials.DRAGON_TOOTH, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).tool(ModMaterials.DRAGON_TOOTH, ModTags.Blocks.MINEABLE_WITH_KNIFE, 0.5F, -2.0F, 0.0F).component(DataComponents.WEAPON, new Weapon(0))));
+            id -> new KnifeItem(ModMaterials.DRAGON_TOOTH, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
     //Ingredients And Other Foods
     public static final DeferredItem<Item> ENDER_PEARL_GRAIN = ITEMS.register("ender_pearl_grain",
             id -> new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
@@ -82,7 +79,7 @@ public class ModItems {
     public static final DeferredItem<Item> ENDERMAN_GRISTLE = ITEMS.register("enderman_gristle",
             id -> new EndermanGristleItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.ENDERMAN_GRISTLE, FoodList.ENDERMAN_GRISTLE_CONSUMABLE), 0.3F, false));
     public static final DeferredItem<Item> CHORUS_SAUCE = ITEMS.register("chorus_sauce",
-            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.CHORUS_SAUCE, FoodList.CHORUS_SAUCE_CONSUMABLE).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL).stacksTo(64)));
+            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.CHORUS_SAUCE, FoodList.CHORUS_SAUCE_CONSUMABLE).craftRemainder(Items.BOWL).stacksTo(64)));
     public static final DeferredItem<Item> SHULKER_OMELETTE_MIXTURE = ITEMS.register("shulker_omelette_mixture",
             id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.SHULKER_OMELETTE_MIXTURE, FoodList.SHULKER_OMELETTE_MIXTURE_CONSUMABLE),true));
     public static final DeferredItem<Item> SHULKER_OMELETTE = ITEMS.register("shulker_omelette",
@@ -103,41 +100,41 @@ public class ModItems {
             id -> new ChorusFruitPopsicleItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.CHORUS_FRUIT_POPSICLE, FoodList.CHORUS_FRUIT_POPSICLE_CONSUMABLE).stacksTo(16)));
     //Drink
     public static final DeferredItem<Item> CHORUS_FRUIT_WINE = ITEMS.register("chorus_fruit_wine",
-            id -> new ChorusFruitWineItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.CHORUS_FRUIT_WINE, FoodList.CHORUS_FRUIT_WINE_CONSUMABLE).craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16)));
+            id -> new ChorusFruitWineItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.CHORUS_FRUIT_WINE, FoodList.CHORUS_FRUIT_WINE_CONSUMABLE).craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)));
     public static final DeferredItem<Item> CHORUS_FRUIT_MILK_TEA = ITEMS.register("chorus_fruit_milk_tea",
-            id -> new BubbleTeaItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.CHORUS_FRUIT_MILK_TEA, FoodList.CHORUS_FRUIT_MILK_TEA_CONSUMABLE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE)));
+            id -> new BubbleTeaItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.CHORUS_FRUIT_MILK_TEA, FoodList.CHORUS_FRUIT_MILK_TEA_CONSUMABLE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)));
     public static final DeferredItem<Item> BUBBLE_TEA = ITEMS.register("bubble_tea",
-            id -> new BubbleTeaItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.BUBBLE_TEA, FoodList.BUBBLE_TEA_CONSUMABLE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE)));
+            id -> new BubbleTeaItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.BUBBLE_TEA, FoodList.BUBBLE_TEA_CONSUMABLE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)));
     public static final DeferredItem<Item> DRAGON_BREATH_SODA = ITEMS.register("dragon_breath_soda",
-            id -> new DrinkableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.DRAGON_BREATH_SODA, FoodList.DRAGON_BREATH_SODA_CONSUMABLE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE), true));
+            id -> new DrinkableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.DRAGON_BREATH_SODA, FoodList.DRAGON_BREATH_SODA_CONSUMABLE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), true));
     public static final DeferredItem<Item> CHORUS_FLOWER_TEA = ITEMS.register("chorus_flower_tea",
-            id -> new ChorusFlowerTeaItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.CHORUS_FLOWER_TEA, FoodList.CHORUS_FLOWER_TEA_CONSUMABLE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE), true, true));
+            id -> new ChorusFlowerTeaItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.CHORUS_FLOWER_TEA, FoodList.CHORUS_FLOWER_TEA_CONSUMABLE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), true, true));
     //Pie
     public static final DeferredItem<BlockItem> CHORUS_FRUIT_PIE = ITEMS.register("chorus_fruit_pie",
             id -> new BlockItem(ModBlocks.CHORUS_FRUIT_PIE.get(), new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id))));
     public static final DeferredItem<Item> CHORUS_FRUIT_PIE_SLICE = ITEMS.register("chorus_fruit_pie_slice",
-            id -> new ConsumableChorusItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodValues.PIE_SLICE, FoodValues.consumableFor(FoodValues.PIE_SLICE)), true, true));
+            id -> new ConsumableChorusItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodValues.PIE_SLICE, FoodValues.PIE_SLICE_CONSUMABLE), true, true));
     //Congee
     public static final DeferredItem<Item> ENDER_CONGEE = ITEMS.register("ender_congee",
-            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.ENDER_CONGEE, FoodList.ENDER_CONGEE_CONSUMABLE).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL).stacksTo(16), true));
+            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.ENDER_CONGEE, FoodList.ENDER_CONGEE_CONSUMABLE).craftRemainder(Items.BOWL).stacksTo(16), true));
     //Soup
     public static final DeferredItem<Item> DRAGON_BREATH_AND_CHORUS_SOUP = ITEMS.register("dragon_breath_and_chorus_soup",
-            id -> new DrinkableChorusItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.DRAGON_BREATH_AND_CHORUS_SOUP, FoodList.DRAGON_BREATH_AND_CHORUS_SOUP_CONSUMABLE).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL).stacksTo(16), true, true));
+            id -> new DrinkableChorusItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.DRAGON_BREATH_AND_CHORUS_SOUP, FoodList.DRAGON_BREATH_AND_CHORUS_SOUP_CONSUMABLE).craftRemainder(Items.BOWL).stacksTo(16), true, true));
     public static final DeferredItem<Item> SHULKER_SOUP = ITEMS.register("shulker_soup",
-            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.SHULKER_SOUP, FoodList.SHULKER_SOUP_CONSUMABLE).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL).stacksTo(16), true));
+            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.SHULKER_SOUP, FoodList.SHULKER_SOUP_CONSUMABLE).craftRemainder(Items.BOWL).stacksTo(16), true));
     //ConsumableItem
     public static final DeferredItem<Item> ENDER_NOODLE = ITEMS.register("ender_noodle",
-            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.ENDER_NOODLE, FoodList.ENDER_NOODLE_CONSUMABLE).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL).stacksTo(16), true));
+            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.ENDER_NOODLE, FoodList.ENDER_NOODLE_CONSUMABLE).craftRemainder(Items.BOWL).stacksTo(16), true));
     public static final DeferredItem<Item> ENDERMAN_GRISTLE_STEW = ITEMS.register("enderman_gristle_stew",
-            id -> new EndermanGristleItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.ENDERMAN_GRISTLE_STEW, FoodList.ENDERMAN_GRISTLE_STEW_CONSUMABLE).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL).stacksTo(16), 0.2F, true, true));
+            id -> new EndermanGristleItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.ENDERMAN_GRISTLE_STEW, FoodList.ENDERMAN_GRISTLE_STEW_CONSUMABLE).craftRemainder(Items.BOWL).stacksTo(16), 0.2F, true, true));
     public static final DeferredItem<Item> STIR_FRIED_SHULKER_MEAT = ITEMS.register("stir_fried_shulker_meat",
-            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.STIR_FRIED_SHULKER_MEAT, FoodList.STIR_FRIED_SHULKER_MEAT_CONSUMABLE).stacksTo(16).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL), true));
+            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.STIR_FRIED_SHULKER_MEAT, FoodList.STIR_FRIED_SHULKER_MEAT_CONSUMABLE).stacksTo(16).craftRemainder(Items.BOWL), true));
     public static final DeferredItem<Item> ROASTED_DRAGON_STEAK = ITEMS.register("roasted_dragon_steak",
-            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.ROASTED_DRAGON_STEAK, FoodList.ROASTED_DRAGON_STEAK_CONSUMABLE).stacksTo(16).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL), true));
+            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.ROASTED_DRAGON_STEAK, FoodList.ROASTED_DRAGON_STEAK_CONSUMABLE).stacksTo(16).craftRemainder(Items.BOWL), true));
     public static final DeferredItem<Item> END_MIXED_SALAD = ITEMS.register("end_mixed_salad",
-            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.END_MIXED_SALAD, FoodList.END_MIXED_SALAD_CONSUMABLE).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL).stacksTo(16), true));
+            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.END_MIXED_SALAD, FoodList.END_MIXED_SALAD_CONSUMABLE).craftRemainder(Items.BOWL).stacksTo(16), true));
     public static final DeferredItem<Item> ASSORTED_SALAD = ITEMS.register("assorted_salad",
-            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.ASSORTED_SALAD, FoodList.ASSORTED_SALAD_CONSUMABLE).craftRemainder(Items.SHULKER_SHELL).usingConvertsTo(Items.SHULKER_SHELL).stacksTo(16), true));
+            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.ASSORTED_SALAD, FoodList.ASSORTED_SALAD_CONSUMABLE).craftRemainder(Items.SHULKER_SHELL).stacksTo(16), true));
     //BarbecueStick
     public static final DeferredItem<Item> END_BARBECUE_STICK = ITEMS.register("end_barbecue_stick",
             id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.END_BARBECUE_STICK, FoodList.END_BARBECUE_STICK_CONSUMABLE), true));
@@ -145,17 +142,17 @@ public class ModItems {
     public static final DeferredItem<BlockItem> DRAGON_LEG_BLOCK = ITEMS.register("dragon_leg_with_sauce_block",
             id -> new BlockItem(ModBlocks.DRAGON_LEG_BLOCK.get(), new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id)).stacksTo(1)));
     public static final DeferredItem<Item> DRAGON_LEG_WITH_SAUCE = ITEMS.register("dragon_leg_with_sauce",
-            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.DRAGON_LEG_WITH_SAUCE, FoodList.DRAGON_LEG_WITH_SAUCE_CONSUMABLE).stacksTo(16).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL), true));
+            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.DRAGON_LEG_WITH_SAUCE, FoodList.DRAGON_LEG_WITH_SAUCE_CONSUMABLE).stacksTo(16).craftRemainder(Items.BOWL), true));
     public static final DeferredItem<BlockItem> STEAMED_DRAGON_EGG_BLOCK = ITEMS.register("steamed_dragon_egg_block",
             id -> new BlockItem(ModBlocks.STEAMED_DRAGON_EGG_BLOCK.get(), new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id)).stacksTo(1)));
     public static final DeferredItem<Item> STEAMED_DRAGON_EGG = ITEMS.register("steamed_dragon_egg",
-            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.STEAMED_DRAGON_EGG, FoodList.STEAMED_DRAGON_EGG_CONSUMABLE).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL).stacksTo(16), true));
+            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.STEAMED_DRAGON_EGG, FoodList.STEAMED_DRAGON_EGG_CONSUMABLE).craftRemainder(Items.BOWL).stacksTo(16), true));
     public static final DeferredItem<BlockItem> DRAGON_MEAT_STEW_BLOCK = ITEMS.register("dragon_meat_stew_block",
             id -> new BlockItem(ModBlocks.DRAGON_MEAT_STEW_BLOCK.get(), new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id)).stacksTo(1)));
     public static final DeferredItem<Item> DRAGON_MEAT_STEW = ITEMS.register("dragon_meat_stew",
-            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.DRAGON_MEAT_STEW, FoodList.DRAGON_MEAT_STEW_CONSUMABLE).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL).stacksTo(16), true));
+            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.DRAGON_MEAT_STEW, FoodList.DRAGON_MEAT_STEW_CONSUMABLE).craftRemainder(Items.BOWL).stacksTo(16), true));
     public static final DeferredItem<BlockItem> GRILLED_SHULKER_BLOCK = ITEMS.register("grilled_shulker_block",
             id -> new BlockItem(ModBlocks.GRILLED_SHULKER_BLOCK.get(), new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id)).stacksTo(1)));
     public static final DeferredItem<Item> GRILLED_SHULKER = ITEMS.register("grilled_shulker",
-            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.GRILLED_SHULKER, FoodList.GRILLED_SHULKER_CONSUMABLE).craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL).stacksTo(16), true));
+            id -> new ConsumableItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).food(FoodList.GRILLED_SHULKER, FoodList.GRILLED_SHULKER_CONSUMABLE).craftRemainder(Items.BOWL).stacksTo(16), true));
 }
