@@ -214,7 +214,7 @@ public class DragonLegBlock extends HorizontalDirectionalBlock {
 
     @Override
     public @Nullable PushReaction getPistonPushReaction(BlockState state) {
-        return PushReaction.DESTROY;
+        return PushReaction.POPPED;
     }
 
     @Override

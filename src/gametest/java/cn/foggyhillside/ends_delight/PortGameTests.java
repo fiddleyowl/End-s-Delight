@@ -30,7 +30,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.storage.TagValueInput;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.stats.Stats;
 import vectorwing.farmersdelight.common.block.AbstractStoveBlock;
@@ -225,7 +225,7 @@ public class PortGameTests {
         helper.assertTrue(restored.isFull(), "Reloading must preserve food and the original cooking deadline");
         AbstractStoveBlockEntity.serverTick(helper.getLevel(), pos, state, restored);
         helper.assertTrue(restored.isEmpty(), "All six slots must finish at the original 600-tick deadline after reload");
-        int outputCount = helper.getLevel().getEntities(EntityType.ITEM, new AABB(pos).inflate(2),
+        int outputCount = helper.getLevel().getEntities(EntityTypes.ITEM, new AABB(pos).inflate(2),
                 entity -> entity.getItem().is(ModItems.ROASTED_DRAGON_MEAT.get()))
                 .stream().mapToInt(entity -> entity.getItem().getCount()).sum();
         helper.assertTrue(outputCount == 6, "Cooking after reload must release exactly six outputs");

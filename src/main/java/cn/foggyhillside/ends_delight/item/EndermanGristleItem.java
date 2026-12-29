@@ -6,7 +6,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.fox.Fox;
 import net.minecraft.world.entity.player.Player;
@@ -46,7 +45,7 @@ public class EndermanGristleItem extends ConsumableItem {
             if (!pLevel.isClientSide()) {
                 for (int i = 0; i < 16; i++) {
                     double d0 = pEntityLiving.getX() + (pEntityLiving.getRandom().nextDouble() - 0.5) * 8.0;
-                    double d1 = Mth.clamp(
+                    double d1 = Math.clamp(
                             pEntityLiving.getY() + (double) (pEntityLiving.getRandom().nextInt(EDCommonConfigs.TELEPORT_RANGE_SIZE.get()) + EDCommonConfigs.TELEPORT_MAX_HEIGHT.get() + 1 - EDCommonConfigs.TELEPORT_RANGE_SIZE.get()),
                             (double) pLevel.getMinY(),
                             (double) (pLevel.getMinY() + ((ServerLevel) pLevel).getLogicalHeight() - 1)
