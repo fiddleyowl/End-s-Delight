@@ -3,6 +3,7 @@ package cn.foggyhillside.ends_delight;
 import cn.foggyhillside.ends_delight.registry.EDModDamageTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Player;
@@ -26,7 +27,7 @@ public class EndermanGristleTransport {
             while (!flag1 && blockpos.getY() > (d1 < level.getMinY() ? level.getMinY() : d1)) {
                 BlockPos blockpos1 = blockpos.below();
                 BlockState blockstate = level.getBlockState(blockpos1);
-                if (blockstate.blocksMotion() && d3 < (double) (level.getMinY() + ((ServerLevel) level).getLogicalHeight() - 2)) {
+                if (blockstate.is(BlockTags.BLOCKS_MOTION) && d3 < (double) (level.getMinY() + ((ServerLevel) level).getLogicalHeight() - 2)) {
                     flag1 = true;
                 } else {
                     d3--;

@@ -5,6 +5,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.fox.Fox;
 import net.minecraft.world.entity.player.Player;
@@ -39,7 +40,7 @@ public class Utils {
                 Vec3 vec3 = pEntityLiving.position();
                 net.neoforged.neoforge.event.entity.EntityTeleportEvent.ItemConsumption event = net.neoforged.neoforge.event.EventHooks.onItemConsumptionTeleport(pEntityLiving, pStack, d0, d1, d2);
                 if (event.isCanceled()) return;
-                if (pEntityLiving.randomTeleport(event.getTargetX(), event.getTargetY(), event.getTargetZ(), true)) {
+                if (pEntityLiving.randomTeleport(event.getTargetX(), event.getTargetY(), event.getTargetZ(), true, BlockTags.CONSUMABLE_DOES_NOT_TELEPORT_TO)) {
                     pLevel.gameEvent(GameEvent.TELEPORT, vec3, GameEvent.Context.of(pEntityLiving));
                     SoundSource soundsource;
                     SoundEvent soundevent;
