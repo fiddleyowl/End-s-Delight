@@ -2,29 +2,31 @@ package cn.foggyhillside.ends_delight.worldgen;
 
 import cn.foggyhillside.ends_delight.block.ChorusSucculentBlock;
 import cn.foggyhillside.ends_delight.registry.ModBlocks;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.CountConfiguration;
 
-public class ChorusSucculentFeature extends Feature<CountConfiguration> {
+public record ChorusSucculentFeature(IntProvider count) implements Feature {
 
-    public ChorusSucculentFeature(Codec<CountConfiguration> pCodec) {
-        super(pCodec);
+    public static final MapCodec<ChorusSucculentFeature> CODEC = IntProviders.codec(0, 256)
+            .fieldOf("count").xmap(ChorusSucculentFeature::new, ChorusSucculentFeature::count);
+
+    @Override
+    public MapCodec<ChorusSucculentFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<CountConfiguration> pContext) {
+    public boolean place(WorldGenLevel worldgenlevel, ChunkGenerator chunkGenerator, RandomSource randomsource, BlockPos blockpos) {
         int i = 0;
-        RandomSource randomsource = pContext.random();
-        WorldGenLevel worldgenlevel = pContext.level();
-        BlockPos blockpos = pContext.origin();
-        int j = pContext.config().count().sample(randomsource);
+        int j = count.sample(randomsource);
 
         for (int k = 0; k < j; ++k) {
             int l = randomsource.nextInt(8) - randomsource.nextInt(8);
