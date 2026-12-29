@@ -1,4 +1,4 @@
-End's Delight (Unofficial NeoForge 26.1.2 Port)
+End's Delight (Unofficial NeoForge 26.4.1 Port)
 
 Original End's Delight:
   Copyright (c) 2022 FoggyHillside
@@ -10,8 +10,8 @@ Original End's Delight:
 Unofficial port:
   Maintainer: fiddleyowl
   Source: https://github.com/fiddleyowl/End-s-Delight
-  Branch: 26.1.2-neoforge
-  Changes: Java 25 and NeoForge 26.1.2 build configuration, compatible Java APIs,
+  Branch: 26.4.1-neoforge
+  Changes: Java 25 and NeoForge 26.4.1 build configuration, compatible Java APIs,
   consumable components, tool materials, block interactions, teleport and loot
   hooks, stove rendering, recipe and client resources, and development GameTests.
   Port modifications are distributed under the MIT License in LICENSE.
@@ -19,7 +19,7 @@ Unofficial port:
 
 Adapted Farmer's Delight behavior:
   The placed-pie feeding path is adapted from Farmer's Delight's 1.21 PieBlock
-  behavior to preserve its original interactions on 26.1.2.
+  behavior to preserve its original interactions on 26.4.1.
   Copyright (c) 2020 vectorwing
   Source: https://github.com/vectorwing/FarmersDelight/tree/1.21
   License: MIT; reproduced in licenses/FarmersDelight-MIT.txt and packaged in
@@ -32,8 +32,6 @@ Third-party build tooling:
   The wrapper is build tooling and is not included in the mod jars.
 
 Runtime dependencies:
-  NeoForge and Farmer's Delight 26 Neo Ver are separate dependencies, not bundled
-  in the mod jars. Their respective authorship and licenses remain applicable.
+  NeoForge and the Farmer's Delight 1.3.4 port for Minecraft 26.4.1 are installed
+  separately. Their respective authorship and licenses remain applicable.
   Farmer's Delight: https://github.com/vectorwing/FarmersDelight
-  Farmer's Delight 26 Neo Ver, maintained by BuaichiZY:
-  https://www.curseforge.com/minecraft/mc-mods/farmers-delight-26-neo-ver

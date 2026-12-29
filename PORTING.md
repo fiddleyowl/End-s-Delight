@@ -4,11 +4,11 @@ Project overview and authorship: [README.md](README.md).
 
 ## Source and dependencies
 
-This port starts from End's Delight 2.6.1 for Minecraft 1.21.1, upstream branch `1.21.1`, commit [`5778ed0`](https://github.com/FoggyHillside/End-s-Delight/commit/5778ed081dfb18656f04cb1ba91220bf87ea2bba). Development takes place on branch `26.1.2-neoforge` in [fiddleyowl/End-s-Delight](https://github.com/fiddleyowl/End-s-Delight).
+This port starts from End's Delight 2.6.1 for Minecraft 1.21.1, upstream branch `1.21.1`, commit [`5778ed0`](https://github.com/FoggyHillside/End-s-Delight/commit/5778ed081dfb18656f04cb1ba91220bf87ea2bba). Development takes place on branch `26.4.1-neoforge` in [fiddleyowl/End-s-Delight](https://github.com/fiddleyowl/End-s-Delight).
 
-The build pins Minecraft 26.1.2, NeoForge 26.1.2.126, and Java 25. Runtime metadata accepts newer NeoForge builds within the target Minecraft version, but those builds have not all been verified.
+The build pins Minecraft 26.4.1, NeoForge 26.4.1.7-beta, and Java 25. Runtime metadata accepts newer NeoForge builds within the target Minecraft version, but those builds have not all been verified.
 
-The Farmer's Delight dependency is [Farmer's Delight 26 Neo Ver 1.3.3-fix8 by BuaichiZY](https://www.curseforge.com/minecraft/mc-mods/farmers-delight-26-neo-ver/files/9236195). CurseForge project ID `1699768` and file ID `9236195` select the build dependency. The dependency is not bundled in the mod jar and must be installed separately when playing. The original 1.21.1 Farmer's Delight jar is incompatible with this branch.
+Build the Farmer's Delight 1.3.4 port for NeoForge 26.4.1 first. Gradle looks for `../FarmersDelight/build/libs/FarmersDelight-26.4.1-1.3.4.jar` by default. To use a different location, add `-Pfarmers_delight_jar=/absolute/path/to/FarmersDelight-26.4.1-1.3.4.jar` to the Gradle command. Install Farmer's Delight separately when playing.
 
 ## Build and run
 
@@ -21,7 +21,7 @@ The Gradle 9.9.0 wrapper is included. Set `JAVA_HOME` to a Java 25 JDK if your d
 ./gradlew runGameTestServer
 ```
 
-Build output is `build/libs/ends_delight-2.6.1+neoforge.26.1.2.jar`; the sources jar is in the same directory.
+Build output is `build/libs/ends_delight-2.6.1+neoforge.26.4.1.jar`; the sources jar is in the same directory.
 
 ## Testing
 
@@ -38,13 +38,13 @@ Automated GameTests cover:
 
 Recipe loading checks do not execute every recipe, and advancement loading checks do not trigger every advancement. Passing these tests does not establish complete equivalence to the original mod.
 
-Client visuals, survival play, naturally generated chorus succulents, entity drops, multiplayer synchronization, and a standalone production server still need manual verification. Use a new test world for initial playtesting; this port has not been validated against existing saves.
+Separate checks against the built jar covered network serialization of all 75 recipes, the 19 foods and drinks with container returns, four knives, block drops, entity loot conditions, and chorus succulent biome placement. The tests used controlled loot contexts and checked biome registration. Natural spawn rates, remote multiplayer and upgrades of existing saves remain unverified.
 
 ## Implementation notes
 
 The port updates registry initialization, tool materials and repair tags, consumable effects and durations, container remainders, block interaction and teleport APIs, loot modifier codecs, recipe ingredients, the advancement background, and client item definitions.
 
-The end stove uses Farmer's Delight's current renderer with its original six slots and item offsets and explicitly synchronizes its inventory. Its saved fields remain `Inventory`, `CookingTimes`, and `CookingTotalTimes`. Knives retain their original one-point durability cost per attack, and chorus popsicles leave no stick. Placed chorus pie retains its separate block-feeding path without held-item cooldowns or consumption statistics.
+The end stove uses Farmer's Delight's renderer and inventory synchronization with its original six slots and item offsets. Its saved fields remain `Inventory`, `CookingTimes`, and `CookingTotalTimes`. Knives retain their original one-point durability cost per attack, and chorus popsicles leave no stick. Placed chorus pie retains its separate block-feeding path without held-item cooldowns or consumption statistics.
 
 ### Chorus fruit wine
 
@@ -74,4 +74,4 @@ The original End's Delight copyright and complete [MIT license text](LICENSE) ar
 
 The placed-pie behavior adapted from Farmer's Delight is also covered by its original [MIT License](licenses/FarmersDelight-MIT.txt), copyright (c) 2020 vectorwing. This license is included in both jars under `META-INF/licenses/FarmersDelight-MIT.txt`.
 
-The Gradle wrapper retains its Apache License 2.0 notices; a copy is available at [licenses/Gradle-Apache-2.0.txt](licenses/Gradle-Apache-2.0.txt). Farmer's Delight and its 26.1.2 port retain their respective authorship and licensing and are installed separately. See [NOTICE](NOTICE) for full attribution.
+The Gradle wrapper retains its Apache License 2.0 notices; a copy is available at [licenses/Gradle-Apache-2.0.txt](licenses/Gradle-Apache-2.0.txt). Farmer's Delight retains its own authorship and licensing. See [NOTICE](NOTICE) for full attribution.
