@@ -1,7 +1,11 @@
 package cn.foggyhillside.ends_delight;
 
+import cn.foggyhillside.ends_delight.block.entity.EndStoveBlockEntity;
 import cn.foggyhillside.ends_delight.client.renderer.EndStoveRenderer;
 import cn.foggyhillside.ends_delight.registry.ModBlockEntityTypes;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -9,7 +13,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import static cn.foggyhillside.ends_delight.registry.ModBiomeFeatures.FEATURES;
 import static cn.foggyhillside.ends_delight.registry.ModBlockEntityTypes.TILES;
@@ -31,15 +35,17 @@ public class EndsDelight {
         CREATIVE_MODE_TABS.register(modEventBus);
         LOOT_MODIFIERS.register(modEventBus);
 
-        modContainer.registerConfig(ModConfig.Type.COMMON, EDCommonConfigs.SPEC);
+        modContainer.registerConfig(ModConfig.Type.LOCAL, EDCommonConfigs.SPEC, MODID + "-common.toml");
     }
 
     @EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
     public static class ClientSetupEvents
     {
         @SubscribeEvent
-        public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
-            event.registerBlockEntityRenderer(ModBlockEntityTypes.END_STOVE.get(), EndStoveRenderer::new);
+        public static void onRegisterRenderers(RegisterEvent event) {
+            if (!event.getRegistryKey().equals(ClientRegistries.BLOCK_ENTITY_RENDERER)) return;
+            event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ModBlockEntityTypes.END_STOVE.get()),
+                    () -> (BlockEntityRendererProvider<EndStoveBlockEntity, EndStoveRenderer.RenderState>) EndStoveRenderer::new);
         }
     }
 }
