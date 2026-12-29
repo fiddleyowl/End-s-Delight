@@ -1,24 +1,27 @@
 {
-  "conditions": [
-    {
-      "condition": "minecraft:entity_properties",
-      "entity": "this",
-      "predicate": {
-        "type": "minecraft:ender_dragon"
-      }
-    },
-    {
-      "condition": "minecraft:entity_properties",
-      "entity": "attacker",
-      "predicate": {
-        "equipment": {
-          "mainhand": {
-            "items": "#farmersdelight:tools/knives"
+  "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+      {
+        "type": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+          "minecraft:entity_type": "minecraft:ender_dragon"
+        }
+      },
+      {
+        "type": "minecraft:entity_properties",
+        "entity": "attacker",
+        "predicate": {
+          "minecraft:equipment": {
+            "mainhand": {
+              "items": "#farmersdelight:tools/knives"
+            }
           }
         }
       }
-    }
-  ],
+    ]
+  },
   "item": "ends_delight:raw_dragon_meat",
   "type": "ends_delight:dragon_leg"
 }

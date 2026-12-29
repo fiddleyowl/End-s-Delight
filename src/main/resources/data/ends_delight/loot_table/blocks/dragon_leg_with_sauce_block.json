@@ -10,16 +10,14 @@
           "name": "ends_delight:dragon_leg_with_sauce_block"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "ends_delight:dragon_leg_with_sauce_block",
-          "properties": {
-            "servings": "6",
-            "part": "head"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "ends_delight:dragon_leg_with_sauce_block",
+        "state": {
+          "servings": "6",
+          "part": "head"
         }
-      ]
+      }
     },
     {
       "name": "pool2",
@@ -30,18 +28,16 @@
           "name": "minecraft:bone_meal"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:inverted",
-          "term": {
-            "condition": "minecraft:block_state_property",
-            "block": "ends_delight:dragon_leg_with_sauce_block",
-            "properties": {
-              "servings": "6"
-            }
+      "condition": {
+        "type": "minecraft:inverted",
+        "term": {
+          "type": "minecraft:match_block",
+          "blocks": "ends_delight:dragon_leg_with_sauce_block",
+          "state": {
+            "servings": "6"
           }
         }
-      ]
+      }
     }
   ]
 }
