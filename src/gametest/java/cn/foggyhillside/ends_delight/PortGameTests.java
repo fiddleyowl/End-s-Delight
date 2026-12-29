@@ -212,7 +212,7 @@ public class PortGameTests {
             var mirror = new EndStoveBlockEntity(pos, state);
             mirror.handleUpdateTag(TagValueInput.create(ProblemReporter.DISCARDING, registries, update));
             for (int slot = 0; slot < 6; slot++) {
-                helper.assertTrue(mirror.getItems().getStackInSlot(slot).is(ModItems.RAW_DRAGON_MEAT.get()),
+                helper.assertTrue(mirror.getItems().getItem(slot).is(ModItems.RAW_DRAGON_MEAT.get()),
                         "Receiving the update must restore every stove slot");
             }
         }
@@ -322,7 +322,7 @@ public class PortGameTests {
         BlockPos stovePos = new BlockPos(0, 1, 0);
         helper.setBlock(stovePos, ModBlocks.END_STOVE.get().defaultBlockState().setValue(AbstractStoveBlock.LIT, true));
         var stove = (EndStoveBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(stovePos));
-        helper.assertTrue(stove != null && stove.getItems().getSlots() == 6, "End stove must retain all six slots");
+        helper.assertTrue(stove != null && stove.getItems().getContainerSize() == 6, "End stove must retain all six slots");
         var rawMeat = new ItemStack(ModItems.RAW_DRAGON_MEAT.get());
         var recipe = stove.getCookingRecipe(rawMeat).orElseThrow();
         helper.assertTrue(stove.placeFood(null, rawMeat, recipe), "Stove must accept its campfire cooking recipes");
